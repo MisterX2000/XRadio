@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-27
+
 ### Fixed
 
 - Fix Safari `backdrop-filter` flickering, lag, and rounded-corner clipping on station cards by moving the fixed wallpaper from `body { background-attachment: fixed }` to a dedicated `body::before` fixed layer and stabilizing GPU-composited card/artwork transforms with a permanent subtle idle tint.
@@ -54,7 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Curated Germany-wide and online station lineup (including Deutschlandfunk, ENERGY, ROCK ANTENNE, SomaFM, and SUNSHINE LIVE) with optimized WebP artwork and an installable PWA via `vite-plugin-pwa` (`NetworkFirst` runtime caching for `static/radio.json`).
 - App version link (`v1.0.0`) in the bottom-right credits footer, GitHub Actions CI & GitHub Pages deployment, Dependabot configuration, ESLint + Prettier quality gates, `.gitattributes`, and `AGENTS.md` / `CLAUDE.md` repository standards.
 
-[Unreleased]: https://github.com/MisterX2000/XRadio/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/MisterX2000/XRadio/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/MisterX2000/XRadio/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/MisterX2000/XRadio/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/MisterX2000/XRadio/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/MisterX2000/XRadio/releases/tag/v1.0.0
