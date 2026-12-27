@@ -44,7 +44,7 @@
   data-playing={isPlaying ? 'true' : undefined}
   data-error={hasError ? 'true' : undefined}
   class={[
-    'card-lift squircle group relative w-full rounded-lg p-1 backdrop-blur-xl hover:bg-white/5 motion-safe:active:scale-[0.97]',
+    'card-lift squircle group relative w-full rounded-lg p-1 backdrop-blur-xl',
     isPlaying && 'ring-1 ring-sky-400/60',
     hasError && 'ring-1 ring-rose-400/75',
   ]}
@@ -145,7 +145,7 @@
           onerror={() => {
             imageFailed = true;
           }}
-          class="size-full object-cover object-center [backface-visibility:hidden] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+          class="card-art-img size-full object-cover object-center"
         />
       {:else}
         <Radio class="size-7 text-sky-300/80" aria-hidden="true" />

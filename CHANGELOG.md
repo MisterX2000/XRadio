@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix Safari `backdrop-filter` flickering, lag, and rounded-corner clipping on station cards by moving the fixed wallpaper from `body { background-attachment: fixed }` to a dedicated `body::before` fixed layer and stabilizing GPU-composited card/artwork transforms with a permanent subtle idle tint.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added

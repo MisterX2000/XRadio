@@ -31,17 +31,24 @@
 
   body {
     min-height: 100dvh;
+    overscroll-behavior: none;
+    color: rgb(248 250 252);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-color: #0f172a;
     background-image: url('./assets/bg.webp');
     background-image: image-set(
       url('./assets/bg.avif') type('image/avif'),
       url('./assets/bg.webp') type('image/webp')
     );
-    background-attachment: fixed;
     background-position: center;
     background-size: cover;
-    overscroll-behavior: none;
-    color: rgb(248 250 252);
   }
 
   ::selection {
@@ -229,6 +236,23 @@ progress.loading-spinner:indeterminate {
   }
 }
 
+.card-lift {
+  background-color: rgb(255 255 255 / 0.005);
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.card-lift:hover {
+  background-color: rgb(255 255 255 / 0.05);
+}
+
+.card-art-img {
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .playing-ping {
     animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -240,14 +264,30 @@ progress.loading-spinner:indeterminate {
 
   .card-lift {
     transition:
-      translate 150ms ease-out,
+      transform 150ms ease-out,
       background-color 150ms ease-out,
       box-shadow 180ms ease-out,
       border-color 180ms ease-out;
   }
 
   .card-lift:hover {
-    translate: 0 -0.25rem;
+    transform: translate3d(0, -0.25rem, 0);
+  }
+
+  .card-lift:active {
+    transform: translate3d(0, 0, 0) scale(0.97);
+  }
+
+  .card-lift:hover:active {
+    transform: translate3d(0, -0.25rem, 0) scale(0.97);
+  }
+
+  .card-art-img {
+    transition: transform 200ms ease-out;
+  }
+
+  .group:hover .card-art-img {
+    transform: translate3d(0, 0, 0) scale(1.03);
   }
 
   .spin-slow {
