@@ -1,0 +1,310 @@
+[
+  {
+    "id": "1FM",
+    "img": "img/1fm.webp",
+    "text": "1.FM",
+    "playlist": [
+      {
+        "name": "1.FM - Chillout Lounge Radio",
+        "url": "https://strm112.1.fm/chilloutlounge_mobile_mp3"
+      },
+      {
+        "name": "1.FM - Deep House",
+        "url": "https://strm112.1.fm/deephouse_mobile_mp3"
+      },
+      {
+        "name": "1.FM - Amsterdam Trance",
+        "url": "https://strm112.1.fm/atr_mobile_mp3"
+      },
+      {
+        "name": "1.FM - Costa Del Mar",
+        "url": "https://strm112.1.fm/costadelmarchillout_mobile_mp3"
+      }
+    ]
+  },
+  {
+    "id": "3Server",
+    "img": "img/3server.webp",
+    "text": "3Server.de Radio",
+    "playlist": [
+      {
+        "name": "3Server.de Radio",
+        "url": "https://sc.3server.de/3Server.de"
+      }
+    ]
+  },
+  {
+    "id": "Energy",
+    "img": "img/energy.webp",
+    "text": "Energy Sachsen",
+    "playlist": [
+      {
+        "name": "ENERGY Sachsen",
+        "url": "https://scdn.nrjaudio.fm/de/33013/mp3_128.mp3?origine=wlan&cdn_path=adswizz_lbs10&adws_out_1"
+      },
+      {
+        "name": "ENERGY Hit Music Only!",
+        "url": "https://edge01.streamonkey.net/energy-digital/stream/mp3"
+      },
+      {
+        "name": "ENERGY Germany Top 40",
+        "url": "https://edge69.streamonkey.net/energy-top40/stream/mp3"
+      },
+      {
+        "name": "ENERGY Made In Germany",
+        "url": "https://scdn.nrjaudio.fm/de/56370/mp3_128.mp3?origine=wlan&cdn_path=adswizz_lbs8&adws_out_3"
+      },
+      {
+        "name": "ENERGY Hits '80",
+        "url": "https://scdn.nrjaudio.fm/de/56853/mp3_128.mp3?origine=wlan&cdn_path=adswizz_lbs11&adws_out_3"
+      },
+      {
+        "name": "ENERGY Hits '90",
+        "url": "https://scdn.nrjaudio.fm/de/56246/mp3_128.mp3?origine=wlan&cdn_path=adswizz_lbs12&adws_out_3"
+      },
+      {
+        "name": "ENERGY Hits 2000",
+        "url": "https://edge67.streamonkey.net/energy-2000erhits"
+      },
+      {
+        "name": "ENERGY Lounge",
+        "url": "https://scdn.nrjaudio.fm/de/33029/mp3_128.mp3?origine=wlan&cdn_path=adswizz_lbs9&adws_out_1"
+      },
+      {
+        "name": "ENERGY Dance",
+        "url": "https://edge60.streamonkey.net/energy-dance/stream/mp3"
+      },
+      {
+        "name": "ENERGY Partyhits",
+        "url": "https://scdn.nrjaudio.fm/de/55602/mp3_128.mp3?origine=wlan&cdn_path=adswizz_lbs10&adws_out_1"
+      }
+    ]
+  },
+  {
+    "id": "HitradioRTL",
+    "img": "img/hitradiortl.webp",
+    "text": "HITRADIO RTL",
+    "playlist": [
+      {
+        "name": "HITRADIO RTL - Region Leipzig",
+        "url": "https://web.radio.hitradio-rtl.de/hrrtl-leipzig/aac-stream.m3u"
+      },
+      {
+        "name": "HITRADIO RTL - Region Dresden",
+        "url": "https://web.radio.hitradio-rtl.de/hrrtl-dresden/aac-stream.m3u"
+      },
+      {
+        "name": "HITRADIO RTL - TOP40",
+        "url": "https://web.radio.hitradio-rtl.de/hrrtl-top40/aac-stream.m3u"
+      },
+      {
+        "name": "HITRADIO RTL - PartyMix",
+        "url": "https://web.radio.hitradio-rtl.de/hrrtl-maxis/aac-stream.m3u"
+      }
+    ]
+  },
+  {
+    "id": "Ibiza",
+    "img": "img/ibiza.webp",
+    "text": "Ibiza Live Radio",
+    "playlist": [
+      {
+        "name": "Ibiza Live Radio",
+        "url": "https://streaming.broadcast.radio/ibiza-live-radio"
+      }
+    ]
+  },
+  {
+    "id": "MDRJump",
+    "img": "img/mdrjump.webp",
+    "text": "MDR Jump",
+    "playlist": [
+      {
+        "name": "MDR JUMP Live Channel",
+        "url": "https://avw.mdr.de/streams/284320-0_aac_high.m3u"
+      },
+      {
+        "name": "MDR JUMP In The Mix Channel",
+        "url": "https://avw.mdr.de/streams/284321-2_aac_high.m3u"
+      },
+      {
+        "name": "MDR JUMP Trend Channel",
+        "url": "https://avw.mdr.de/streams/284321-0_aac_high.m3u"
+      },
+      {
+        "name": "MDR JUMP Rock Channel",
+        "url": "https://avw.mdr.de/streams/284321-1_aac_high.m3u"
+      }
+    ]
+  },
+  {
+    "id": "MDRSachsen",
+    "img": "img/mdrsachsen.webp",
+    "text": "MDR Sachsen",
+    "playlist": [
+      {
+        "name": "MDR SACHSEN - Leipzig",
+        "url": "https://avw.mdr.de/streams/284280-3_aac_high.m3u"
+      },
+      {
+        "name": "MDR SACHSEN - Dresden",
+        "url": "https://avw.mdr.de/streams/284280-0_aac_high.m3u"
+      },
+      {
+        "name": "MDR SACHSEN - Chemnitz",
+        "url": "https://avw.mdr.de/streams/284280-2_aac_high.m3u"
+      }
+    ]
+  },
+  {
+    "id": "RadioPSR",
+    "img": "img/radiopsr.webp",
+    "text": "RADIO PSR",
+    "playlist": [
+      {
+        "name": "Radio PSR - Live-Stream",
+        "url": "https://streams.radiopsr.de/psr-live/mp3-192"
+      },
+      {
+        "name": "Radio PSR - Party-Mix",
+        "url": "https://streams.radiopsr.de/psr-partymix/mp3-192"
+      },
+      {
+        "name": "Radio PSR - Chartbreaker",
+        "url": "https://streams.radiopsr.de/psr-chartbreaker/mp3-192"
+      },
+      {
+        "name": "Radio PSR - 80er",
+        "url": "https://streams.radiopsr.de/psr-80er/mp3-192"
+      },
+      {
+        "name": "Radio PSR - 90er",
+        "url": "https://streams.radiopsr.de/psr-90er/mp3-192"
+      },
+      {
+        "name": "Radio PSR - Sachsensongs",
+        "url": "https://streams.radiopsr.de/sachsensongs/mp3-192"
+      },
+      {
+        "name": "Radio PSR - Sommer Hits",
+        "url": "https://streams.radiopsr.de/sommerhits/mp3-192"
+      },
+      {
+        "name": "Radio PSR - Weihnachts-Superhits",
+        "url": "https://streams.radiopsr.de/psr-event01/mp3-192"
+      },
+      {
+        "name": "Radio PSR - Sinnlos-Telefon",
+        "url": "https://streams.radiopsr.de/sinnlostelefon/mp3-192"
+      }
+    ]
+  },
+  {
+    "id": "SLAM",
+    "img": "img/slam.webp",
+    "text": "SLAM!",
+    "playlist": [
+      {
+        "name": "Slam! Live",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/SLAM_AAC.aac"
+      },
+      {
+        "name": "Slam! Non-Stop",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WEB10_AAC.aac"
+      },
+      {
+        "name": "Slam! Summer",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WEB08_AAC.aac"
+      },
+      {
+        "name": "Slam! Hardstyle",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WEB11_AAC.aac"
+      },
+      {
+        "name": "Slam! Dance Classics",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WEB15_AAC.aac"
+      },
+      {
+        "name": "Slam! 40",
+        "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WEB14_AAC.aac"
+      }
+    ]
+  },
+  {
+    "id": "RadioBollerwagen",
+    "img": "img/radiobollerwagen.webp",
+    "text": "Radio Bollerwagen",
+    "playlist": [
+      {
+        "name": "Radio Bollerwagen",
+        "url": "https://stream.ffn.de/radiobollerwagen/mp3-192"
+      }
+    ]
+  },
+  {
+    "id": "BallermannRadio",
+    "img": "img/ballermannradio.webp",
+    "text": "Ballermann Radio",
+    "playlist": [
+      {
+        "name": "Ballermann® Radio – Das Original",
+        "url": "https://stream.bmr-radio.de/ballermann-radio.mp3"
+      },
+      {
+        "name": "Ballermann® Radio – Ab 18",
+        "url": "https://stream.bmr-radio.de/bmr-ab18.mp3"
+      },
+      {
+        "name": "Ballermann® Radio – Classic",
+        "url": "https://stream.bmr-radio.de/bmr-classic.mp3"
+      },
+      {
+        "name": "Ballermann® Radio – Club Style",
+        "url": "https://stream.bmr-radio.de/bmr-clubstyle.mp3"
+      },
+      {
+        "name": "Ballermann® Radio – Top 30",
+        "url": "https://stream.bmr-radio.de/bmr-top30.mp3"
+      }
+    ]
+  },
+  {
+    "id": "TechnoBase",
+    "img": "img/technobase.webp",
+    "text": "TechnoBase.FM",
+    "playlist": [
+      {
+        "name": "TechnoBase.FM",
+        "url": "https://listen.technobase.fm/tunein-aac-hd"
+      },
+      {
+        "name": "HouseTime.FM",
+        "url": "https://listen.housetime.fm/tunein-aac-hd"
+      },
+      {
+        "name": "HardBase.FM",
+        "url": "https://listen.hardbase.fm/tunein-aac-hd"
+      },
+      {
+        "name": "TranceBase.FM",
+        "url": "https://listen.trancebase.fm/tunein-aac-hd"
+      },
+      {
+        "name": "CoreTime.FM",
+        "url": "https://listen.coretime.fm/tunein-aac-hd"
+      },
+      {
+        "name": "ClubTime.FM",
+        "url": "https://listen.clubtime.fm/tunein-aac-hd"
+      },
+      {
+        "name": "TeaTime.FM",
+        "url": "https://listen.teatime.fm/tunein-aac-hd"
+      },
+      {
+        "name": "Replay.FM",
+        "url": "https://listen.replay.fm/tunein-aac-hd"
+      }
+    ]
+  }
+]
