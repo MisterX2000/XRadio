@@ -1,7 +1,7 @@
 <script lang="ts">
   import { flip } from 'svelte/animate';
   import { cubicOut } from 'svelte/easing';
-  import { MediaQuery } from 'svelte/reactivity';
+  import { reducedMotion } from '../motion.svelte';
   import StationCard from './StationCard.svelte';
   import type { Station } from '../types';
 
@@ -26,21 +26,20 @@
     onPlay,
     onToggleFavorite,
   }: Props = $props();
-
-  const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce');
 </script>
 
 <ul
   role="list"
-  class="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] justify-items-center gap-4 lg:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))]"
+  class="grid grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))] justify-items-center gap-4 lg:grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))]"
 >
-  {#each stations as station (station.id)}
+  {#each stations as station, index (station.id)}
     <li
       animate:flip={{ duration: reducedMotion.current ? 0 : 220, easing: cubicOut }}
-      class="w-20 lg:w-28"
+      class="w-[5.25rem] lg:w-[7.5rem]"
     >
       <StationCard
         {station}
+        eager={index < 12}
         isPlaying={activeStationId === station.id}
         isLoading={loadingStationId === station.id}
         hasError={errorStationId === station.id}

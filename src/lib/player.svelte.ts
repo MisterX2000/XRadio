@@ -1,6 +1,7 @@
-import Webamp from 'webamp/butterchurn';
+import { untrack } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import type { Middleware, Preset } from 'webamp';
+import type WebampType from 'webamp/butterchurn';
 import { resolvePlaylistTracks } from './m3u';
 import { loadVolume, saveVolume } from './storage';
 import type { Station } from './types';
@@ -9,41 +10,102 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
+function hasAudioContextSupport(): boolean {
+  if (typeof window === 'undefined') return true;
+  const win = window as unknown as {
+    AudioContext?: unknown;
+    webkitAudioContext?: unknown;
+  };
+  return Boolean(win.AudioContext || win.webkitAudioContext);
+}
+
 export class RadioPlayer {
   activeStationId = $state<string | null>(null);
   loadingStationId = $state<string | null>(null);
   errorStationId = $state<string | null>(null);
+  errorMessage = $state<string | null>(null);
   isOpen = $state(true);
   isPaused = $state(false);
   isReady = $state(false);
   isSupported = $state(true);
 
-  #webamp: Webamp | null = null;
+  #webamp: WebampType | null = null;
+  #initialized = false;
+  #container: HTMLElement | null = null;
+  #unsubscribeClose: (() => void) | null = null;
   #playRequestId = 0;
   #errorTimeoutId: number | null = null;
   #disposed = false;
   #readyPromise: Promise<void> | null = null;
   #currentVolume = 20;
   #preMuteVolume: number | null = null;
+  #isCompactViewport = false;
+  #openAfterInit = false;
 
   constructor() {
     if (typeof window !== 'undefined') {
-      this.isSupported = Webamp.browserIsSupported();
+      this.isSupported = hasAudioContextSupport();
       this.#currentVolume = loadVolume();
+      this.#isCompactViewport = window.matchMedia('(max-width: 639px)').matches;
+      this.isOpen = !this.#isCompactViewport;
     }
   }
 
   mount: Attachment<HTMLElement> = (container) => {
-    this.#disposed = false;
+    untrack(() => {
+      this.#disposed = false;
+      this.#container = container;
+      this.#isCompactViewport = window.matchMedia('(max-width: 639px)').matches;
 
-    if (!this.isSupported) {
-      console.error('This browser does not support Webamp audio playback.');
+      if (!this.isSupported) {
+        console.error('This browser does not support Webamp audio playback.');
+        return;
+      }
+
+      if (this.#isCompactViewport) {
+        // Defer the ~2 MB Webamp + Butterchurn bundle on mobile until user interaction
+        this.isOpen = false;
+      } else {
+        void this.#ensureInitialized();
+      }
+    });
+
+    return () => {
+      this.#disposed = true;
+      this.#container = null;
+      this.#readyPromise = null;
+      this.#clearErrorTimer();
+      this.#unsubscribeClose?.();
+      this.#unsubscribeClose = null;
+      this.#webamp?.dispose();
+      this.#webamp = null;
+      this.#initialized = false;
+      this.isReady = false;
+    };
+  };
+
+  async #ensureInitialized(options: { openAfterInit?: boolean } = {}): Promise<void> {
+    if (this.#initialized && this.#webamp) return;
+    if (options.openAfterInit) {
+      this.#openAfterInit = true;
+    }
+    if (this.#readyPromise) {
+      await this.#readyPromise;
       return;
     }
 
-    let unsubscribeClose: (() => void) | null = null;
+    const container = this.#container;
+    if (!container || !this.isSupported) return;
 
     this.#readyPromise = (async () => {
+      const { default: Webamp } = await import('webamp/butterchurn');
+      if (this.#disposed || !this.#container) return;
+
+      if (!Webamp.browserIsSupported()) {
+        this.isSupported = false;
+        throw new Error('This browser does not support Webamp audio playback.');
+      }
+
       const isCompactViewport = window.matchMedia('(max-width: 639px)').matches;
 
       const stateMiddleware: Middleware = () => (next) => (action) => {
@@ -115,7 +177,7 @@ export class RadioPlayer {
       this.#currentVolume = loadVolume();
       webamp.setVolume(this.#currentVolume);
 
-      unsubscribeClose = webamp.onClose(() => {
+      this.#unsubscribeClose = webamp.onClose(() => {
         this.isOpen = false;
         this.isPaused = false;
         this.activeStationId = null;
@@ -125,36 +187,47 @@ export class RadioPlayer {
         }
       });
 
-      await webamp.renderWhenReady(container);
+      await webamp.renderWhenReady(this.#container);
       if (this.#disposed) {
-        unsubscribeClose?.();
+        this.#unsubscribeClose?.();
+        this.#unsubscribeClose = null;
         webamp.dispose();
         return;
       }
 
-      if (isCompactViewport && !this.activeStationId && !this.loadingStationId) {
+      if (
+        isCompactViewport &&
+        !this.#openAfterInit &&
+        !this.activeStationId &&
+        !this.loadingStationId
+      ) {
         webamp.close();
         this.isOpen = false;
+      } else {
+        this.isOpen = true;
       }
 
+      this.#openAfterInit = false;
+      this.#initialized = true;
       this.isReady = true;
     })().catch((error: unknown) => {
+      this.#unsubscribeClose?.();
+      this.#unsubscribeClose = null;
+      this.#webamp?.dispose();
+      this.#webamp = null;
+      this.#initialized = false;
+      this.isReady = false;
+      this.#readyPromise = null;
+      this.#openAfterInit = false;
       console.error('Failed to initialize Webamp:', error);
     });
 
-    return () => {
-      this.#disposed = true;
-      this.#clearErrorTimer();
-      unsubscribeClose?.();
-      this.#webamp?.dispose();
-      this.#webamp = null;
-      this.isReady = false;
-    };
-  };
-
-  async waitUntilReady(): Promise<void> {
-    if (this.isReady) return;
     await this.#readyPromise;
+  }
+
+  async waitUntilReady(options: { openAfterInit?: boolean } = {}): Promise<void> {
+    if (this.#initialized && this.#webamp) return;
+    await this.#ensureInitialized(options);
   }
 
   async playStation(station: Station, options: { updateHash?: boolean } = {}): Promise<void> {
@@ -162,9 +235,10 @@ export class RadioPlayer {
     this.loadingStationId = station.id;
     this.#clearErrorTimer();
     this.errorStationId = null;
+    this.errorMessage = null;
 
     try {
-      await this.waitUntilReady();
+      await this.waitUntilReady({ openAfterInit: true });
       if (requestId !== this.#playRequestId) return;
 
       const webamp = this.#webamp;
@@ -177,7 +251,7 @@ export class RadioPlayer {
 
       if (tracks.length === 0) {
         console.error(`Could not load any playable stream for "${station.text}".`);
-        this.#markStationError(station.id);
+        this.#markStationError(station.id, station.text);
         return;
       }
 
@@ -204,7 +278,7 @@ export class RadioPlayer {
     } catch (error) {
       if (requestId !== this.#playRequestId) return;
       console.error(`Failed to play "${station.text}":`, error);
-      this.#markStationError(station.id);
+      this.#markStationError(station.id, station.text);
     } finally {
       if (requestId === this.#playRequestId) {
         this.loadingStationId = null;
@@ -213,9 +287,23 @@ export class RadioPlayer {
   }
 
   reopen(): void {
-    if (!this.#webamp) return;
+    if (!this.#webamp) {
+      void this.#ensureInitialized({ openAfterInit: true }).then(() => {
+        if (!this.#disposed && this.#webamp) {
+          this.#webamp.reopen();
+          this.isOpen = true;
+        }
+      });
+      return;
+    }
     this.#webamp.reopen();
     this.isOpen = true;
+  }
+
+  dismissError(): void {
+    this.#clearErrorTimer();
+    this.errorStationId = null;
+    this.errorMessage = null;
   }
 
   togglePlayPause(): void {
@@ -265,15 +353,17 @@ export class RadioPlayer {
     webamp.previousTrack();
   }
 
-  #markStationError(stationId: string): void {
+  #markStationError(stationId: string, stationName: string): void {
     this.#clearErrorTimer();
     this.errorStationId = stationId;
+    this.errorMessage = `Could not load "${stationName}".`;
     this.#errorTimeoutId = window.setTimeout(() => {
       if (this.errorStationId === stationId) {
         this.errorStationId = null;
+        this.errorMessage = null;
       }
       this.#errorTimeoutId = null;
-    }, 3500);
+    }, 4000);
   }
 
   #clearErrorTimer(): void {

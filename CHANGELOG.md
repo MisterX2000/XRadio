@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Auto-dismissing frosted stream error pill (`role="alert"`) and a non-color alert badge on failing station cards, plus a polite screen-reader status region announcing favorite and filter updates.
+- Progressive AVIF background delivery (`image-set()` with WebP fallback and `<link rel="preload" fetchpriority="high">`), OS text-scale opt-in (`<meta name="text-scale" content="scale">`), page description metadata, and PWA manifest `id` and `categories`.
+- High-contrast (`prefers-contrast: more`), Forced Colors Mode (`forced-colors: active`), and native browser UI theming (`accent-color`, `scrollbar-color`, `::selection`) support.
+
+### Changed
+
+- Dynamically code-split `webamp/butterchurn` out of the initial entry bundle and defer downloading it on mobile viewports until a station or the player is opened.
+- Replace the loading icon with a native indeterminate `<progress>` spinner, switch the search control wrapper to a semantic `<search>` landmark, and share a single reduced-motion media query instance.
+- Improve touch ergonomics and WCAG compliance: keep favorite stars visible on touch devices (`@media (hover: none)`), expand compact control hit areas to meet minimum target sizes (≥24px desktop, ≥44px coarse pointers), add `viewport-fit=cover` safe-area offsets and `scroll-padding-bottom`, and raise idle contrast on floating controls and footer links.
+- Eagerly load above-the-fold station artwork, widen station cards slightly with balanced wrapping so `Deutschlandfunk` stays on one line on desktop, add progressive squircle corners, and re-compress `radiopsr.webp` and `hitradiortl.webp`.
+- Remove the dark `bg-slate-900/40` background box behind station icons so transparent logos sit cleanly on the frosted card.
+- Add `touch-action: manipulation` and `1rem` coarse-pointer search input font sizing to prevent accidental double-tap and iOS input focus zoom while preserving accessible pinch-zoom.
+
+### Fixed
+
+- Remove the thick white border on iOS home-screen and Android maskable app icons by generating a seamless full-bleed dark-charcoal source icon (`src/assets/icon.png`), setting `apple` padding to `0` and `maskable` padding to `0.2` (W3C 80% safe zone) on `#1c1c1e`, and dropping `public/icon.png` from the build and service worker precache.
+- Avoid duplicating toggle state inside `aria-label` on `aria-pressed` favorite and favorites-filter buttons, and mark loading station links with `aria-busy="true"`.
+
 ## [1.0.1] - 2026-12-27
 
 ### Changed

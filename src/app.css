@@ -4,17 +4,53 @@
   html {
     color-scheme: dark;
     background-color: #0f172a;
+    accent-color: rgb(56 189 248);
+    scrollbar-color: rgb(148 163 184 / 0.7) rgb(15 23 42);
+    scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    touch-action: manipulation;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    html {
+      scrollbar-width: auto;
+    }
+
+    html::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background-color: rgb(148 163 184 / 0.7);
+    }
+
+    html::-webkit-scrollbar-track {
+      background-color: rgb(15 23 42);
+    }
   }
 
   body {
     min-height: 100dvh;
     background-color: #0f172a;
     background-image: url('./assets/bg.webp');
+    background-image: image-set(
+      url('./assets/bg.avif') type('image/avif'),
+      url('./assets/bg.webp') type('image/webp')
+    );
     background-attachment: fixed;
     background-position: center;
     background-size: cover;
     overscroll-behavior: none;
     color: rgb(248 250 252);
+  }
+
+  ::selection {
+    background-color: rgb(56 189 248 / 0.35);
+    color: rgb(248 250 252);
+  }
+
+  :where(a:any-link, button, input) {
+    touch-action: manipulation;
   }
 
   :where(a:any-link, button, input):focus-visible {
@@ -26,6 +62,126 @@
   input[type='search']::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
+  }
+}
+
+/* Safe-area spacing helpers */
+.main-safe {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+}
+
+.controls-safe {
+  bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  left: max(0.5rem, env(safe-area-inset-left, 0px));
+}
+
+.footer-safe {
+  right: max(0.5rem, env(safe-area-inset-right, 0px));
+  bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+.toast-safe {
+  top: max(1rem, env(safe-area-inset-top, 0px));
+}
+
+/* Progressive squircle corners */
+.squircle {
+  corner-shape: squircle;
+}
+
+/* Touch discoverability and coarse-pointer target expansion */
+@media (hover: none) {
+  .card-fav-btn {
+    opacity: 0.78;
+  }
+}
+
+@media (pointer: coarse) {
+  .touch-target {
+    position: relative;
+  }
+
+  .touch-target::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  .controls-bar {
+    gap: 0.5rem;
+  }
+
+  .search-input {
+    font-size: 1rem;
+  }
+}
+
+/* Native indeterminate <progress> spinner */
+progress.loading-spinner:indeterminate::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+progress.loading-spinner:indeterminate {
+  --size: 1.5rem;
+  --thickness: 2.5px;
+  --spinner-color: rgb(56 189 248);
+  --track-color: rgb(148 163 184 / 0.25);
+  --spinner-duration: 1s;
+
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 9999px;
+  appearance: none;
+  background: conic-gradient(from 0deg, var(--spinner-color) 110deg, transparent 0)
+    var(--track-color);
+
+  @supports (background-clip: border-area) {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+
+  @supports not (background-clip: border-area) {
+    --clip-boundary: calc(100% - var(--thickness));
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+    border: 0;
+  }
+
+  animation: progress-spin var(--spinner-duration) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    --spinner-duration: 6s;
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
   }
 }
 
@@ -44,8 +200,8 @@
 
 .skip-link:focus-visible {
   position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
   z-index: 100;
   border-radius: 0.5rem;
   background-color: rgb(15 23 42);
@@ -84,14 +240,14 @@
 
   .card-lift {
     transition:
-      transform 150ms ease-out,
+      translate 150ms ease-out,
       background-color 150ms ease-out,
       box-shadow 180ms ease-out,
       border-color 180ms ease-out;
   }
 
   .card-lift:hover {
-    transform: translateY(-0.25rem);
+    translate: 0 -0.25rem;
   }
 
   .spin-slow {
@@ -110,6 +266,52 @@
     transition:
       background-color 120ms ease-out,
       box-shadow 120ms ease-out;
+  }
+}
+
+/* Contrast & Forced Colors Mode support */
+@media (prefers-contrast: more) {
+  .frosted-pill {
+    border-color: rgb(255 255 255 / 0.5);
+    background-color: rgb(2 6 23 / 0.92);
+  }
+
+  .card-lift[data-playing='true'] {
+    outline: 2px solid rgb(56 189 248);
+  }
+
+  .card-lift[data-error='true'] {
+    outline: 2px solid rgb(251 113 133);
+  }
+
+  .controls-bar,
+  .footer-safe {
+    color: rgb(248 250 252);
+  }
+}
+
+@media (forced-colors: active) {
+  .card-lift[data-playing='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+
+  .card-lift[data-error='true'] {
+    outline: 2px solid Mark;
+    outline-offset: 1px;
+  }
+
+  .playing-dot {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    border: 1px solid CanvasText;
+  }
+
+  .frosted-pill,
+  .search-pill[data-expanded='true'] {
+    border: 1px solid ButtonBorder;
+    background-color: Canvas;
+    color: CanvasText;
   }
 }
 

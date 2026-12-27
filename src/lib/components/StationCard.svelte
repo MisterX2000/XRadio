@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { LoaderCircle, Radio, Star } from '@lucide/svelte';
+  import { LoaderCircle, Radio, Star, TriangleAlert } from '@lucide/svelte';
   import { cubicOut } from 'svelte/easing';
-  import { MediaQuery } from 'svelte/reactivity';
   import { scale } from 'svelte/transition';
+  import { reducedMotion } from '../motion.svelte';
   import type { Station } from '../types';
 
   interface Props {
     station: Station;
+    eager?: boolean;
     isPlaying: boolean;
     isLoading: boolean;
     hasError: boolean;
@@ -18,6 +19,7 @@
 
   let {
     station,
+    eager = false,
     isPlaying,
     isLoading,
     hasError,
@@ -26,8 +28,6 @@
     onPlay,
     onToggleFavorite,
   }: Props = $props();
-
-  const reducedMotion = new MediaQuery('prefers-reduced-motion: reduce');
 
   let imageFailed = $state(false);
   let justFavorited = $state(false);
@@ -41,8 +41,10 @@
 </script>
 
 <div
+  data-playing={isPlaying ? 'true' : undefined}
+  data-error={hasError ? 'true' : undefined}
   class={[
-    'card-lift group relative w-full rounded-lg p-1 backdrop-blur-xl hover:bg-white/5 motion-safe:active:scale-[0.97]',
+    'card-lift squircle group relative w-full rounded-lg p-1 backdrop-blur-xl hover:bg-white/5 motion-safe:active:scale-[0.97]',
     isPlaying && 'ring-1 ring-sky-400/60',
     hasError && 'ring-1 ring-rose-400/75',
   ]}
@@ -51,10 +53,10 @@
     type="button"
     title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
     aria-pressed={isFavorite}
-    aria-label={isFavorite ? `Remove ${station.text} from favorites` : `Favorite ${station.text}`}
+    aria-label={`Favorite ${station.text}`}
     onclick={handleFavoriteClick}
     class={[
-      'absolute top-1 left-1 z-10 flex size-7 items-center justify-center rounded-md transition-opacity duration-150 motion-safe:active:scale-90',
+      'card-fav-btn touch-target absolute top-1 left-1 z-10 flex size-7 items-center justify-center rounded-md transition-opacity duration-150 motion-safe:active:scale-90',
       isFavorite
         ? 'text-amber-400 opacity-100'
         : 'text-slate-200/80 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-amber-300 focus-visible:opacity-100',
@@ -73,7 +75,19 @@
     </span>
   </button>
 
-  {#if isLoading}
+  {#if hasError}
+    <span
+      transition:scale={{
+        duration: reducedMotion.current ? 0 : 180,
+        start: 0.35,
+        easing: cubicOut,
+      }}
+      class="pointer-events-none absolute top-2 right-2 z-10 flex size-4 items-center justify-center text-rose-400 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]"
+      aria-hidden="true"
+    >
+      <TriangleAlert class="size-3.5" />
+    </span>
+  {:else if isLoading}
     <span
       transition:scale={{
         duration: reducedMotion.current ? 0 : 180,
@@ -100,7 +114,7 @@
       {/if}
       <span
         class={[
-          'relative inline-flex size-2.5 rounded-full transition-colors duration-150',
+          'playing-dot relative inline-flex size-2.5 rounded-full transition-colors duration-150',
           isPaused ? 'bg-sky-400/55' : 'bg-sky-500 shadow-[0_0_8px_rgba(56,189,248,0.65)]',
         ]}
       ></span>
@@ -110,6 +124,7 @@
   <a
     href="#{encodeURIComponent(station.id)}"
     aria-current={isPlaying ? 'true' : undefined}
+    aria-busy={isLoading ? 'true' : undefined}
     onclick={(event) => {
       event.preventDefault();
       onPlay(station);
@@ -117,7 +132,7 @@
     class="block rounded-md"
   >
     <div
-      class="isolate m-1 flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-slate-900/40"
+      class="squircle isolate m-1 flex aspect-square items-center justify-center overflow-hidden rounded-lg"
     >
       {#if station.img && !imageFailed}
         <img
@@ -125,7 +140,7 @@
           alt=""
           width="112"
           height="112"
-          loading="lazy"
+          loading={eager ? undefined : 'lazy'}
           decoding="async"
           onerror={() => {
             imageFailed = true;
@@ -138,7 +153,7 @@
     </div>
 
     <span
-      class="mt-1 line-clamp-2 block text-center font-sans text-[11px] leading-tight font-medium break-words text-slate-50 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)] sm:text-xs lg:text-[13px]"
+      class="mt-1 line-clamp-2 block text-center font-sans text-[0.75rem] leading-tight font-medium [text-wrap:balance] break-words text-slate-50 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]"
     >
       {station.text}
     </span>

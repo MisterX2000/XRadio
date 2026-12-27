@@ -1,7 +1,10 @@
 <script lang="ts">
-  import { LoaderCircle, Radio, SearchX, Star } from '@lucide/svelte';
+  import { Radio, SearchX, Star, TriangleAlert, X } from '@lucide/svelte';
+  import { cubicOut } from 'svelte/easing';
+  import { fly } from 'svelte/transition';
   import FloatingControls from './lib/components/FloatingControls.svelte';
   import StationGrid from './lib/components/StationGrid.svelte';
+  import { reducedMotion } from './lib/motion.svelte';
   import { RadioPlayer } from './lib/player.svelte';
   import { StationsStore } from './lib/stations.svelte';
   import type { Station } from './lib/types';
@@ -10,7 +13,9 @@
   const player = new RadioPlayer();
 
   let searchInputEl = $state<HTMLInputElement | null>(null);
+  let statusAnnouncement = $state('');
   let pendingSearchFocus = false;
+  let searchAnnounceTimer: number | null = null;
 
   $effect(() => {
     let active = true;
@@ -30,8 +35,33 @@
 
     return () => {
       active = false;
+      if (searchAnnounceTimer !== null) {
+        window.clearTimeout(searchAnnounceTimer);
+        searchAnnounceTimer = null;
+      }
     };
   });
+
+  function handleSearchChange(value: string) {
+    stations.searchQuery = value;
+    if (searchAnnounceTimer !== null) {
+      window.clearTimeout(searchAnnounceTimer);
+      searchAnnounceTimer = null;
+    }
+
+    const query = value.trim();
+    searchAnnounceTimer = window.setTimeout(() => {
+      const count = stations.filteredStations.length;
+      if (!query) {
+        statusAnnouncement = `Showing ${count} ${count === 1 ? 'station' : 'stations'}.`;
+      } else if (count === 0) {
+        statusAnnouncement = `No stations match "${query}".`;
+      } else {
+        statusAnnouncement = `${count} ${count === 1 ? 'station' : 'stations'} matching "${query}".`;
+      }
+      searchAnnounceTimer = null;
+    }, 350);
+  }
 
   function decodeHashId(): string {
     const raw = window.location.hash.slice(1);
@@ -120,6 +150,36 @@
   function handlePlayStation(station: Station) {
     void player.playStation(station);
   }
+
+  function handleToggleFavorite(id: string) {
+    const station = stations.findById(id);
+    const wasFavorite = stations.isFavorite(id);
+    stations.toggleFavorite(id);
+    if (station) {
+      statusAnnouncement = wasFavorite
+        ? `${station.text} removed from favorites.`
+        : `${station.text} added to favorites.`;
+    }
+  }
+
+  function handleToggleFavoritesOnly() {
+    const next = !stations.favoritesOnly;
+    stations.favoritesOnly = next;
+    const count = stations.filteredStations.length;
+    statusAnnouncement = next
+      ? `Showing ${count} favorite ${count === 1 ? 'station' : 'stations'}.`
+      : `Showing all ${count} ${count === 1 ? 'station' : 'stations'}.`;
+  }
+
+  function handleResetFilters() {
+    if (searchAnnounceTimer !== null) {
+      window.clearTimeout(searchAnnounceTimer);
+      searchAnnounceTimer = null;
+    }
+    stations.searchQuery = '';
+    stations.favoritesOnly = false;
+    statusAnnouncement = `Showing all ${stations.remoteStations.length} stations.`;
+  }
 </script>
 
 <svelte:window
@@ -131,18 +191,41 @@
 
 <a href="#station-grid" class="visually-hidden skip-link">Skip to stations</a>
 
-<main id="station-grid" tabindex="-1" class="min-h-dvh p-4 pb-12 outline-none">
+<p role="status" aria-live="polite" aria-atomic="true" class="visually-hidden">
+  {statusAnnouncement}
+</p>
+
+{#if player.errorMessage}
+  <div
+    role="alert"
+    transition:fly={{ duration: reducedMotion.current ? 0 : 180, y: -8, easing: cubicOut }}
+    class="toast-safe frosted-pill fixed left-1/2 z-40 inline-flex max-w-[min(92vw,28rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-rose-400/35 bg-slate-950/85 px-4 py-2 text-sm font-medium text-slate-100 shadow-lg backdrop-blur-xl"
+  >
+    <TriangleAlert class="size-4 shrink-0 text-rose-400" aria-hidden="true" />
+    <span class="truncate">{player.errorMessage}</span>
+    <button
+      type="button"
+      title="Dismiss error"
+      aria-label="Dismiss error"
+      onclick={() => player.dismissError()}
+      class="touch-target -mr-1.5 flex size-6 shrink-0 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white motion-safe:active:scale-90"
+    >
+      <X class="size-3.5" aria-hidden="true" />
+    </button>
+  </div>
+{/if}
+
+<main id="station-grid" tabindex="-1" class="main-safe min-h-dvh outline-none">
   <h1 class="visually-hidden">XRadio</h1>
 
   {#if stations.isLoading}
-    <div class="flex min-h-32 items-center justify-center text-slate-200/80">
-      <LoaderCircle class="spin-slow size-5 text-sky-400" aria-hidden="true" />
-      <span class="visually-hidden">Loading stations…</span>
+    <div class="flex min-h-32 items-center justify-center">
+      <progress class="loading-spinner" aria-label="Loading stations"></progress>
     </div>
   {:else if stations.filteredStations.length === 0}
     <div class="mt-6 flex justify-center">
       <div
-        class="inline-flex max-w-[min(92vw,28rem)] items-center gap-2.5 rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-sm font-medium text-slate-100 shadow-lg backdrop-blur-xl"
+        class="frosted-pill inline-flex max-w-[min(92vw,28rem)] items-center gap-2.5 rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-sm font-medium text-slate-100 shadow-lg backdrop-blur-xl"
       >
         {#if stations.favoritesOnly && !stations.searchQuery}
           <Star class="size-4 shrink-0 text-amber-400" aria-hidden="true" />
@@ -158,11 +241,8 @@
         {#if stations.favoritesOnly || stations.searchQuery}
           <button
             type="button"
-            onclick={() => {
-              stations.searchQuery = '';
-              stations.favoritesOnly = false;
-            }}
-            class="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-sky-300 transition-colors hover:bg-white/15 hover:text-sky-200 motion-safe:active:scale-95"
+            onclick={handleResetFilters}
+            class="touch-target min-h-6 shrink-0 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-sky-300 transition-colors hover:bg-white/15 hover:text-sky-200 motion-safe:active:scale-95"
           >
             Reset
           </button>
@@ -178,7 +258,7 @@
       isPaused={player.isPaused}
       isFavorite={(id) => stations.isFavorite(id)}
       onPlay={handlePlayStation}
-      onToggleFavorite={(id) => stations.toggleFavorite(id)}
+      onToggleFavorite={handleToggleFavorite}
     />
   {/if}
 </main>
@@ -194,17 +274,13 @@
   favoritesOnly={stations.favoritesOnly}
   isPlayerOpen={player.isOpen}
   bind:searchInputEl
-  onSearchChange={(value) => {
-    stations.searchQuery = value;
-  }}
-  onToggleFavoritesOnly={() => {
-    stations.favoritesOnly = !stations.favoritesOnly;
-  }}
+  onSearchChange={handleSearchChange}
+  onToggleFavoritesOnly={handleToggleFavoritesOnly}
   onShowPlayer={() => player.reopen()}
 />
 
 <footer
-  class="fixed right-2 bottom-2 z-10 hidden text-right font-sans text-xs text-slate-400/35 transition-colors duration-100 focus-within:text-sky-400/80 hover:text-sky-400/80 sm:block"
+  class="footer-safe fixed z-10 hidden text-right font-sans text-xs text-slate-200/80 transition-colors duration-100 [text-shadow:0_1px_3px_rgba(0,0,0,0.95)] focus-within:text-sky-300 hover:text-sky-300 sm:block"
 >
   <a
     href="https://github.com/MisterX2000"
