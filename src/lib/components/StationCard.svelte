@@ -12,15 +12,8 @@
     onToggleFavorite: (id: string) => void;
   }
 
-  let {
-    station,
-    isPlaying,
-    isLoading,
-    hasError,
-    isFavorite,
-    onPlay,
-    onToggleFavorite,
-  }: Props = $props();
+  let { station, isPlaying, isLoading, hasError, isFavorite, onPlay, onToggleFavorite }: Props =
+    $props();
 
   let imageFailed = $state(false);
 </script>
@@ -41,7 +34,7 @@
       'absolute top-1 left-1 z-10 flex size-7 items-center justify-center rounded-md transition-opacity duration-150',
       isFavorite
         ? 'text-amber-400 opacity-100'
-        : 'text-slate-200/80 opacity-0 hover:text-amber-300 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100',
+        : 'text-slate-200/80 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 hover:text-amber-300 focus-visible:opacity-100',
     ]}
   >
     <Star
@@ -83,6 +76,8 @@
         <img
           src={station.img}
           alt=""
+          width="112"
+          height="112"
           loading="lazy"
           decoding="async"
           onerror={() => {
@@ -96,7 +91,7 @@
     </div>
 
     <span
-      class="mt-1 line-clamp-2 block break-words text-center font-sans text-[11px] leading-tight font-medium text-slate-50 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)] sm:text-xs lg:text-[13px]"
+      class="mt-1 line-clamp-2 block text-center font-sans text-[11px] leading-tight font-medium break-words text-slate-50 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)] sm:text-xs lg:text-[13px]"
     >
       {station.text}
     </span>

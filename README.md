@@ -16,14 +16,14 @@ Minimalist static web radio launcher powered by [Webamp](https://github.com/capt
 
 ## Keyboard Shortcuts
 
-| Key | Action |
-| --- | --- |
-| `Space` | Play / Pause |
-| `↑` / `↓` | Volume `+5%` / `-5%` |
+| Key       | Action                                     |
+| --------- | ------------------------------------------ |
+| `Space`   | Play / Pause                               |
+| `↑` / `↓` | Volume `+5%` / `-5%`                       |
 | `←` / `→` | Previous / Next channel in current station |
-| `M` | Mute / Unmute |
-| `/` | Open & focus search |
-| `Esc` | Clear & close search |
+| `M`       | Mute / Unmute                              |
+| `/`       | Open & focus search                        |
+| `Esc`     | Clear & close search                       |
 
 Shortcuts are ignored while typing in search or using modifier keys, and `Space` preserves normal activation for focused buttons and links.
 

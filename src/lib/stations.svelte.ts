@@ -1,3 +1,4 @@
+import { SvelteSet } from 'svelte/reactivity';
 import { loadFavorites, saveFavorites } from './storage';
 import type { Station } from './types';
 
@@ -19,7 +20,7 @@ export class StationsStore {
   isLoading = $state(true);
   loadError = $state<string | null>(null);
 
-  favoriteSet = $derived(new Set(this.favorites));
+  favoriteSet = $derived(new SvelteSet(this.favorites));
 
   filteredStations = $derived.by(() => {
     const query = this.searchQuery.trim().toLowerCase();
@@ -63,8 +64,7 @@ export class StationsStore {
       }
       this.remoteStations = data.filter(isValidStation);
     } catch (error) {
-      this.loadError =
-        error instanceof Error ? error.message : 'Unable to load radio stations.';
+      this.loadError = error instanceof Error ? error.message : 'Unable to load radio stations.';
       console.error('Failed to load radio.json:', error);
     } finally {
       this.isLoading = false;

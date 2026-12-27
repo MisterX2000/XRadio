@@ -164,7 +164,11 @@
   {/if}
 </main>
 
-<div id="winampContainer" class="pointer-events-none fixed inset-x-0 top-0 bottom-0 z-20 sm:top-24" {@attach player.mount}></div>
+<div
+  id="winampContainer"
+  class="pointer-events-none fixed inset-x-0 top-0 bottom-0 z-20 sm:top-24"
+  {@attach player.mount}
+></div>
 
 <FloatingControls
   searchQuery={stations.searchQuery}
@@ -181,7 +185,7 @@
 />
 
 <footer
-  class="fixed right-2 bottom-2 z-10 hidden text-right font-sans text-xs text-slate-400/35 transition-colors duration-100 hover:text-sky-400/80 focus-within:text-sky-400/80 sm:block"
+  class="fixed right-2 bottom-2 z-10 hidden text-right font-sans text-xs text-slate-400/35 transition-colors duration-100 focus-within:text-sky-400/80 hover:text-sky-400/80 sm:block"
 >
   <a
     href="https://misterx-hp.3server.de"

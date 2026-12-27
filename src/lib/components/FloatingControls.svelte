@@ -25,9 +25,7 @@
   let isFocused = $state(false);
   let isPinnedOpen = $state(false);
 
-  let isSearchExpanded = $derived(
-    isHovered || isFocused || isPinnedOpen || searchQuery.length > 0,
-  );
+  let isSearchExpanded = $derived(isHovered || isFocused || isPinnedOpen || searchQuery.length > 0);
   let isActive = $derived(isSearchExpanded || favoritesOnly || !isPlayerOpen);
 
   function handleSearchButtonClick() {
@@ -69,14 +67,13 @@
     'fixed bottom-2 left-2 z-30 flex items-center gap-1 transition-colors duration-150',
     isActive
       ? 'text-slate-200/85'
-      : 'text-slate-400/45 hover:text-slate-100 focus-within:text-slate-100',
+      : 'text-slate-400/45 focus-within:text-slate-100 hover:text-slate-100',
   ]}
 >
   <div
     class={[
       'flex items-center rounded-full transition-colors duration-150',
-      isSearchExpanded &&
-        'border border-white/15 bg-slate-950/70 pr-1.5 backdrop-blur-xl',
+      isSearchExpanded && 'border border-white/15 bg-slate-950/70 pr-1.5 backdrop-blur-xl',
     ]}
     role="search"
     aria-label="Filter stations"
@@ -114,7 +111,9 @@
       oninput={(event) => onSearchChange(event.currentTarget.value)}
       class={[
         'search-expand bg-transparent text-xs text-slate-50 placeholder:text-slate-400/75 focus:outline-none',
-        isSearchExpanded ? 'w-32 px-1 py-1 opacity-100 sm:w-40' : 'pointer-events-none w-0 p-0 opacity-0',
+        isSearchExpanded
+          ? 'w-32 px-1 py-1 opacity-100 sm:w-40'
+          : 'pointer-events-none w-0 p-0 opacity-0',
       ]}
     />
 
