@@ -100,8 +100,8 @@
       {/if}
       <span
         class={[
-          'relative inline-flex size-2.5 rounded-full ring-2 ring-slate-950/80 transition-colors duration-150',
-          isPaused ? 'bg-sky-400/80' : 'bg-sky-500',
+          'relative inline-flex size-2.5 rounded-full transition-colors duration-150',
+          isPaused ? 'bg-sky-400/55' : 'bg-sky-500 shadow-[0_0_8px_rgba(56,189,248,0.65)]',
         ]}
       ></span>
     </span>
@@ -117,7 +117,7 @@
     class="block rounded-md"
   >
     <div
-      class="m-1 flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-slate-900/40"
+      class="isolate m-1 flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-slate-900/40"
     >
       {#if station.img && !imageFailed}
         <img
@@ -130,7 +130,7 @@
           onerror={() => {
             imageFailed = true;
           }}
-          class="size-full object-cover object-center group-hover:brightness-105 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.04]"
+          class="size-full object-cover object-center [backface-visibility:hidden] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
         />
       {:else}
         <Radio class="size-7 text-sky-300/80" aria-hidden="true" />

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Replace the dark ring on the active playing indicator dot with a soft sky glow (and a calm dimmer dot when paused).
+- Style the empty search/favorites state as a high-contrast dark frosted pill with an icon and inline Reset button.
+
+### Fixed
+
+- Remove the sudden image brightness flash on station card hover while keeping the smooth `1.03x` zoom with isolated rounded-corner clipping.
+
 ## [1.0.0] - 2026-12-27
 
 ### Added

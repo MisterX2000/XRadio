@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { LoaderCircle } from '@lucide/svelte';
+  import { LoaderCircle, Radio, SearchX, Star } from '@lucide/svelte';
   import FloatingControls from './lib/components/FloatingControls.svelte';
   import StationGrid from './lib/components/StationGrid.svelte';
   import { RadioPlayer } from './lib/player.svelte';
@@ -140,17 +140,35 @@
       <span class="visually-hidden">Loading stations…</span>
     </div>
   {:else if stations.filteredStations.length === 0}
-    <p class="mt-12 text-center font-sans text-sm text-slate-200/75">
-      {#if stations.favoritesOnly && !stations.searchQuery}
-        No favorite stations yet.
-      {:else if stations.searchQuery}
-        No stations match "{stations.searchQuery}".
-      {:else if stations.loadError}
-        {stations.loadError}
-      {:else}
-        No stations available.
-      {/if}
-    </p>
+    <div class="mt-6 flex justify-center">
+      <div
+        class="inline-flex max-w-[min(92vw,28rem)] items-center gap-2.5 rounded-full border border-white/15 bg-slate-950/75 px-4 py-2 text-sm font-medium text-slate-100 shadow-lg backdrop-blur-xl"
+      >
+        {#if stations.favoritesOnly && !stations.searchQuery}
+          <Star class="size-4 shrink-0 text-amber-400" aria-hidden="true" />
+          <span>No favorite stations yet.</span>
+        {:else if stations.searchQuery}
+          <SearchX class="size-4 shrink-0 text-sky-400" aria-hidden="true" />
+          <span class="truncate">No stations match "{stations.searchQuery}".</span>
+        {:else}
+          <Radio class="size-4 shrink-0 text-slate-300" aria-hidden="true" />
+          <span>{stations.loadError ?? 'No stations available.'}</span>
+        {/if}
+
+        {#if stations.favoritesOnly || stations.searchQuery}
+          <button
+            type="button"
+            onclick={() => {
+              stations.searchQuery = '';
+              stations.favoritesOnly = false;
+            }}
+            class="shrink-0 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-medium text-sky-300 transition-colors hover:bg-white/15 hover:text-sky-200 motion-safe:active:scale-95"
+          >
+            Reset
+          </button>
+        {/if}
+      </div>
+    </div>
   {:else}
     <StationGrid
       stations={stations.filteredStations}
