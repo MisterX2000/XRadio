@@ -1,5 +1,9 @@
 # XRadio
 
+[![CI & Deploy](https://github.com/MisterX2000/XRadio/actions/workflows/deploy.yml/badge.svg)](https://github.com/MisterX2000/XRadio/actions/workflows/deploy.yml)
+
+**Live Demo:** https://misterx2000.github.io/XRadio/
+
 Minimalist static web radio launcher powered by [Webamp](https://github.com/captbaritone/webamp) and Butterchurn (Milkdrop).
 
 ## Features
