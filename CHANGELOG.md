@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-29
+
 ### Changed
 
 - Make station card hover and click feedback more tactile (`-4px` lift, brighter glass tint/rim/shadow, `1.07x` artwork zoom, and snappy `0.94x` press-down).
@@ -71,7 +73,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Curated Germany-wide and online station lineup (including Deutschlandfunk, ENERGY, ROCK ANTENNE, SomaFM, and SUNSHINE LIVE) with optimized WebP artwork and an installable PWA via `vite-plugin-pwa` (`NetworkFirst` runtime caching for `static/radio.json`).
 - App version link (`v1.0.0`) in the bottom-right credits footer, GitHub Actions CI & GitHub Pages deployment, Dependabot configuration, ESLint + Prettier quality gates, `.gitattributes`, and `AGENTS.md` / `CLAUDE.md` repository standards.
 
-[Unreleased]: https://github.com/MisterX2000/XRadio/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/MisterX2000/XRadio/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/MisterX2000/XRadio/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/MisterX2000/XRadio/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/MisterX2000/XRadio/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/MisterX2000/XRadio/compare/v1.0.1...v1.1.0
