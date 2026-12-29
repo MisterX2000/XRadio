@@ -44,9 +44,12 @@
   data-playing={isPlaying ? 'true' : undefined}
   data-error={hasError ? 'true' : undefined}
   class={[
-    'station-card group relative w-full rounded-lg bg-white/[0.03] p-1 backdrop-blur-xl transition-colors duration-150 hover:bg-white/10 active:bg-white/15',
-    isPlaying && 'ring-1 ring-sky-400/60',
-    hasError && 'ring-1 ring-rose-400/75',
+    'station-card group relative w-full rounded-lg bg-white/[0.03] p-1 backdrop-blur-xl transition-[background-color,box-shadow,translate,scale] duration-150 ease-out hover:bg-white/15 hover:shadow-lg hover:shadow-black/30 active:bg-white/20 active:shadow-sm active:duration-75 motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.94]',
+    isPlaying
+      ? 'ring-1 ring-sky-400/65 hover:ring-sky-400/90'
+      : hasError
+        ? 'ring-1 ring-rose-400/75 hover:ring-rose-400/95'
+        : 'ring-1 ring-transparent hover:ring-white/25',
   ]}
 >
   <button
@@ -145,7 +148,7 @@
           onerror={() => {
             imageFailed = true;
           }}
-          class="size-full object-cover object-center motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+          class="size-full object-cover object-center motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:scale-[1.07]"
         />
       {:else}
         <Radio class="size-7 text-sky-300/80" aria-hidden="true" />

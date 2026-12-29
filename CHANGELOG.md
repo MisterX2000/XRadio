@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Make station card hover and click feedback more tactile (`-4px` lift, brighter glass tint/rim/shadow, `1.07x` artwork zoom, and snappy `0.94x` press-down).
+
 ## [1.1.2] - 2026-12-29
 
 ### Changed
