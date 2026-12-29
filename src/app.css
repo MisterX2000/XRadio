@@ -94,11 +94,6 @@
   top: max(1rem, env(safe-area-inset-top, 0px));
 }
 
-/* Progressive squircle corners */
-.squircle {
-  corner-shape: squircle;
-}
-
 /* Touch discoverability and coarse-pointer target expansion */
 @media (hover: none) {
   .card-fav-btn {
@@ -106,17 +101,21 @@
   }
 }
 
+@layer components {
+  @media (pointer: coarse) {
+    .touch-target {
+      position: relative;
+    }
+
+    .touch-target::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+    }
+  }
+}
+
 @media (pointer: coarse) {
-  .touch-target {
-    position: relative;
-  }
-
-  .touch-target::after {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
-
   .controls-bar {
     gap: 0.5rem;
   }
@@ -236,23 +235,6 @@ progress.loading-spinner:indeterminate {
   }
 }
 
-.card-lift {
-  background-color: rgb(255 255 255 / 0.005);
-  transform: translate3d(0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.card-lift:hover {
-  background-color: rgb(255 255 255 / 0.05);
-}
-
-.card-art-img {
-  transform: translate3d(0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .playing-ping {
     animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -260,34 +242,6 @@ progress.loading-spinner:indeterminate {
 
   .star-pop {
     animation: star-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .card-lift {
-    transition:
-      transform 150ms ease-out,
-      background-color 150ms ease-out,
-      box-shadow 180ms ease-out,
-      border-color 180ms ease-out;
-  }
-
-  .card-lift:hover {
-    transform: translate3d(0, -0.25rem, 0);
-  }
-
-  .card-lift:active {
-    transform: translate3d(0, 0, 0) scale(0.97);
-  }
-
-  .card-lift:hover:active {
-    transform: translate3d(0, -0.25rem, 0) scale(0.97);
-  }
-
-  .card-art-img {
-    transition: transform 200ms ease-out;
-  }
-
-  .group:hover .card-art-img {
-    transform: translate3d(0, 0, 0) scale(1.03);
   }
 
   .spin-slow {
@@ -301,14 +255,6 @@ progress.loading-spinner:indeterminate {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card-lift {
-    transition:
-      background-color 120ms ease-out,
-      box-shadow 120ms ease-out;
-  }
-}
-
 /* Contrast & Forced Colors Mode support */
 @media (prefers-contrast: more) {
   .frosted-pill {
@@ -316,11 +262,11 @@ progress.loading-spinner:indeterminate {
     background-color: rgb(2 6 23 / 0.92);
   }
 
-  .card-lift[data-playing='true'] {
+  .station-card[data-playing='true'] {
     outline: 2px solid rgb(56 189 248);
   }
 
-  .card-lift[data-error='true'] {
+  .station-card[data-error='true'] {
     outline: 2px solid rgb(251 113 133);
   }
 
@@ -331,12 +277,12 @@ progress.loading-spinner:indeterminate {
 }
 
 @media (forced-colors: active) {
-  .card-lift[data-playing='true'] {
+  .station-card[data-playing='true'] {
     outline: 2px solid Highlight;
     outline-offset: 1px;
   }
 
-  .card-lift[data-error='true'] {
+  .station-card[data-error='true'] {
     outline: 2px solid Mark;
     outline-offset: 1px;
   }

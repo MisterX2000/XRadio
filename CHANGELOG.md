@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Simplify station cards to stock Tailwind `backdrop-blur-xl` with subtle tint/press transitions and artwork hover zoom (removing card lift transforms and custom compositing overrides) for clean, glitch-free Safari rendering.
+
+### Fixed
+
+- Remove `corner-shape: squircle` from station cards to fix a Safari 27 compositor bug where `corner-shape: squircle` combined with `backdrop-filter: blur()` clipped off the card's top and left blurred margins.
+- Place `.touch-target` inside `@layer components` so coarse-pointer hit-area rules do not override Tailwind `.absolute` positioning on touch devices (iOS/iPadOS).
+
 ## [1.1.1] - 2026-12-27
 
 ### Fixed

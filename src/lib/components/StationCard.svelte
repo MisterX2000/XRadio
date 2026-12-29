@@ -44,7 +44,7 @@
   data-playing={isPlaying ? 'true' : undefined}
   data-error={hasError ? 'true' : undefined}
   class={[
-    'card-lift squircle group relative w-full rounded-lg p-1 backdrop-blur-xl',
+    'station-card group relative w-full rounded-lg bg-white/[0.03] p-1 backdrop-blur-xl transition-colors duration-150 hover:bg-white/10 active:bg-white/15',
     isPlaying && 'ring-1 ring-sky-400/60',
     hasError && 'ring-1 ring-rose-400/75',
   ]}
@@ -132,7 +132,7 @@
     class="block rounded-md"
   >
     <div
-      class="squircle isolate m-1 flex aspect-square items-center justify-center overflow-hidden rounded-lg"
+      class="isolate m-1 flex aspect-square items-center justify-center overflow-hidden rounded-lg"
     >
       {#if station.img && !imageFailed}
         <img
@@ -145,7 +145,7 @@
           onerror={() => {
             imageFailed = true;
           }}
-          class="card-art-img size-full object-cover object-center"
+          class="size-full object-cover object-center motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
         />
       {:else}
         <Radio class="size-7 text-sky-300/80" aria-hidden="true" />
